@@ -1,0 +1,60 @@
+/* Fixed attack button, bottom-right.
+   The size, hit ring and safe-area margin come from the same responsive
+   variables as the movement stick (defined on :root in index.html), so both
+   controls scale together and stay clear of notches and gesture bars. Every
+   corner button now uses the same white Kenney depth button as the stick. The
+   UI pack has no punch/impact symbol, so the action is written on the button
+   rather than reusing an unrelated icon; only the hit ring takes the touch. */
+
+.attack-zone {
+  position: fixed;
+  right: calc(var(--safe-right, 0px) + var(--attack-gap));
+  bottom: calc(var(--safe-bottom, 0px) + var(--attack-gap));
+  width: var(--attack-hit);
+  height: var(--attack-hit);
+  z-index: 21;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.attack-zone:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.65);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+.attack-button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--attack-size);
+  height: var(--attack-size);
+  margin: calc(var(--attack-size) * -0.5) 0 0 calc(var(--attack-size) * -0.5);
+  border-radius: 50%;
+  background: url('../../assets/ui/kenney_ui_pack/PNG/Grey/Double/button_round_depth_flat.png')
+    center / 100% 100% no-repeat;
+  box-shadow: 0 6px 16px rgba(40, 20, 40, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3d3552;
+  font: 800 calc(var(--attack-size) * 0.17)/1
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  filter: brightness(1);
+  transform: scale(1);
+  transition: transform 90ms ease-out, filter 90ms ease-out;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.attack-zone.is-pressed .attack-button {
+  transform: scale(0.9);
+  filter: brightness(0.92) saturate(1.04);
+}

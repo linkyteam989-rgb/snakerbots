@@ -1,0 +1,27 @@
+{
+  "title": "Snakerbots",
+  "tagline": "",
+  "desc": "",
+  "category": "",
+  "engine": "h5",
+  "tags": [
+    "h5"
+  ],
+  "orientation": "landscape",
+  "minChromeMajor": 0,
+  "minIOSMajor": 0,
+  "coverKind": "palette",
+  "coverPalette": "ember",
+  "buildPrefix": "",
+  "buildEntry": "index.html",
+  "buildSize": 0,
+  "bundleUrl": "",
+  "bundleMd5": "",
+  "bundleVersion": "",
+  "bundleEntry": "index.html",
+  "bundleSize": 0,
+  "assetsVersion": "",
+  "assetsBaseUrl": "",
+  "assetsManifestUrl": "",
+  "sdkVersion": ""
+}
