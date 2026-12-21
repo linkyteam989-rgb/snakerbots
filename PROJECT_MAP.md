@@ -5,10 +5,12 @@
 ## Gameplay
 - Idle/run poses crossfade; the saved rig has no jump clip, so the hop fades
   in, alternates two airborne poses with short blends, then holds the last.
-- Fixed stick bottom-left; jump + attack bottom-right; A/D also moves; the
+- Fixed stick bottom-left; actions bottom-right in the usual mobile-action
+  layout: attack (primary, biggest, fist icon) in the corner, jump (secondary,
+  smaller, up arrow) in a thumb arc above-left of it, hit rings never overlap; A/D also moves; the
   robot turns to face travel and stays on the island.
 - Punch plays once; jump is a grounded hop with impulse, gravity and a turf
-  landing. Both keep movement and each other intact under rapid taps.
+  landing. Both keep movement and each other interact under rapid taps.
 - Feet use each frame's measured sole contour least-squares fitted onto the
   turf curve (no tilt), so the grass runs through the sole instead of burying
   or hanging it; the hop lands on the landing pose's sole height.
@@ -19,37 +21,13 @@
 - Island/props are code/textures (turf, dirt, trees, boulders, bushes) with
   authored idle motion; the pink -> lilac -> violet grade covers everything.
 - Robot is centred on his feet, ~268 design px tall, in front of the island
-  and under the grade. Its shadow is a flat, opaque cartoon blob (generated
-  texture, crisp edge, hand-wobbled silhouette, dark palette green) drawn
-  directly above the island and below the robot; a precomputed track table
-  (src/robot/shadowTrack.js) gives its centre y and tilt per x so the blob
-  always sits inside the grass band - position/rotation only, no mask.
-
-## Performance
-- One ticker callback drives sky, props and robot; delta shared; no per-frame
-  allocations. Motion is transform-only (shadow = table lookup + transform
-  write); island baked once; no stencil buffer, masks or filters; shadow,
-  island and atlas textures cached (loaded once, reused on retry); DOM UI built
-  once, stick knob composited via translate3d + will-change.
-
-## Files
-- index.html â€” shell, SDK, boot fallback, asset notice, control/FPS CSS.
-- src/main.js â€” renderer + stage boot, controls and FPS meter, no menu.
-- src/config.js â€” design space, palette, island silhouette, prop layout.
-- src/scene/StageScene.js â€” sync map then textures; ticker, robot, shadow
-  layer, input, fit; src/scene/* â€” sky, grade, island, scenery, loading.
-- src/robot/cobra.js â€” atlas slicing; idle/run, one-shot punch, grounded hop;
-  src/robot/shadowTrack.js â€” generated shadow placement table.
-- src/ui/moveControls.js/.css, pressControl.js, attackButton.js/.css,
-  jumpButton.js/.css â€” responsive controls with shared press handling.
-- assets/characters/cobra/ â€” idle/run + punch atlases; hop reuses run poses;
-  cobra_shadow.png from tools/generate_cobra_shadow.py (also writes
-  src/robot/shadowTrack.js).
-- assets/ui/kenney_ui_pack/ â€” Kenney UI Pack 2.0 (CC0): one white depth button
-  for stick, attack and jump; pack has no punch icon, so attack is labelled.
-
-## User rules
-- Landscape caricature style; flat, defined cartoon shadow; painted background
-  fills every viewport; no menu; subtle colour grade, no drawn sun.
+  and under the grade. It{ shadow is a hand-drawn cartoon puddle kept as
+  artwork (cobra_shadow.svg -> cobra_shadow.png): one flat translucent plum
+  puddle, no outline, no gradient, ~161 x 27 design px (drawn at scale 0.47). It is drawn
+  directly above the island and below the robot, centred a few px below the
+  turf surface under the robot's x so the soles rest on it. Its height and
+  tilt come from a straight least-squares fit of the turf over a broad span
+  (+-150 design px), so it adapts to the island's overall slope but ignoµÉ•Ì(€Ñ¡”‰ÕµÁÌ…¹¹•Ù•ÈÉ•…ÑÌÑ¼Ñ•ÉÉ…¥¸¥ÉÉ•Õ±…É¥Ñ¥•Ì€¡…±Í¼Ý¡¥±”Ñ¡”É½‰½Ð(€¡½ÁÌ¤€´Á½Í¥Ñ¥½¸½É½Ñ…Ñ¥½¸½¹±ä°¹¼µ…Í¬¸((ŒŒQÝ¼Í•¹•Ì(´5•¹ÔÍ•¹”€¡™¥ÉÍÐÍÉ••¸¤è=4€¬ML½¹±ä¸%ÐÕÍ•Ì½¹±ä¥ÑÌ½Ý¸™¥±•Ì(€€¡µ…¥¹5•¹Ô¹ÍÌ°Á±…äµ‰ÕÑÑ½¸¹Á¹œ°Ñ¡”-•¹¹•äÁ…¹•°A9Ì°Ñ¡”½‰É„¥‘±”…Ñ±…Ì(€Ù¥„ML¤¸9¼]•‰0½¹Ñ•áÐ°¹¼A¥á¤°¹¼ÍÑ…”Ñ•áÑÕÉ•Ì°¹¼É½‰½ÐÉ¥œ°¹¼(€…µ”±½¬ìÑ¡”µ•¹ÔÍÁÉ¥Ñ”…¹¥µ…Ñ¥½¸ÉÕ¹Ì½¸Ñ¡”‰É½ÝÍ•È½µÁ½Í¥Ñ½È¸(´…µ”Í•¹”è±½…‘•½¸‘•µ…¹€¡‘å¹…µ¥Œ¥µÁ½ÉÐ½˜ÍÉŒ½…µ”¹©Ì¤Ý¡•¸A±…ä¥Ì(€ÁÉ•ÍÍ•¸µ…¥¸¹©Ì‘•ÍÑÉ½åÌÑ¡”µ•¹Ô=4™¥ÉÍÐ°Ñ¡•¸Ñ¡”…µ”µ½‘Õ±”°¥ÑÌ(€½¹ÑÉ½°ML°Ñ¡”]•‰0É•¹‘•É•È°Ñ¡”ÍÑ…”°Ñ¡”½¹ÑÉ½±Ì°Ñ¡”ALµ•Ñ•È…¹(€Ñ¡”ÍÑÉ•…µ•Ñ•áÑÕÉ•Ì€¡‰…­‘É½À°ÁÉ½ÁÌ°…Ñ±…Í•Ì¤…É”É•…Ñ•¸Q¡”‰½½Ð…É(€½Ù•ÉÌÑ¡”ÍÝ¥Ñ Õ¹Ñ¥°Ñ¡”™¥ÉÍÐÍÑ…”™É…µ”¥ÌÁ…¥¹Ñ•¸((ŒŒA•É™½Éµ…¹”(´=¹”Ñ¥­•È…±±‰…¬‘É¥Ù•ÌÍ­ä°ÁÉ½ÁÌ…¹É½‰½Ð€¡…µ”Í•¹”½¹±ä¤ì‘•±Ñ„Í¡…É•ì¹¼Á•Èµ™É…µ”(€…±±½…Ñ¥½¹Ì¸5½Ñ¥½¸¥ÌÑÉ…¹Í™½É´µ½¹±ä€¡Í¡…‘½Ü€ôÍÑÉ…¥¡ÐÑÕÉ˜™¥Ð±¥¹”°(€Á½Í¥Ñ¥½¸½É½Ñ…Ñ¥½¸ÝÉ¥Ñ”¤ì¥Í±…¹‰…­•½¹”ì¹¼ÍÑ•¹¥°‰Õ™™•È°µ…Í­Ì½È™¥±Ñ•ÉÌìÍ¡…‘½Ü°(€¥Í±…¹…¹…Ñ±…ÌÑ•áÑÕÉ•Ì…¡•€¡±½…‘•½¹”°É•ÕÍ•½¸É•ÑÉä¤ì=4U$‰Õ¥±Ð(€½¹”°ÍÑ¥¬­¹½ˆ½µÁ½Í¥Ñ•Ù¥„ÑÉ…¹Í±…Ñ”Í€¬Ý¥±°µ¡…¹”¸((ŒŒ¥±•Ì(´¥¹‘•à¹¡Ñµ°ƒŠPÍ¡•±°°M,°‰½½Ð™…±±‰…¬°…ÍÍ•Ð¹½Ñ¥”°Í¡…É•½¹ÑÉ½°µ•ÑÉ¥Ì(€€ éÉ½½ÐèÙµ¥¸Í¥é•Ì°¡¥ÐÉ¥¹Ì°©ÕµÀ…ÉŒ½™™Í•Ð¤…¹ALµ•Ñ•ÈML€¡Ñ½Àµ±•™Ð¤¸(€%Ð½¹±ä±¥¹­Ìµ…¥¹5•¹Ô¹ÍÌì½¹ÑÉ½°ÍÑå±•Ì…É”¥¹©•Ñ•‰äÑ¡”…µ”Í•¹”¸(´ÍÉŒ½µ…¥¸¹©ÌƒŠPµ•¹ÔÍ•¹”½¹±äèµ½Õ¹ÑÌÑ¡”µ…¥¸µ•¹Ô°¡¥‘•ÌÑ¡”‰½½Ð±…å•È°(€Í¥¹…±ÌÉ•…‘ä°…¹½¸A±…ä‘•ÍÑÉ½åÌÑ¡”µ•¹Ô…¹‘å¹…µ¥…±±ä¥µÁ½ÉÑÌÑ¡”(€…µ”Í•¹”¸ÍÉŒ½¡½ÍÑ%¹Í•ÑÌ¹©ÌƒŠPÍ…™”µ…É•„½…ÁÍÕ±”MLÙ…É¥…‰±•Ì°Í¡…É•‰ä(€‰½Ñ Í•¹•Ì¸(´ÍÉŒ½…µ”¹©ÌƒŠP…µ”Í•¹”è½¹ÑÉ½°ML°]•‰0É•¹‘•É•È°MÑ…•M•¹”°½¹ÑÉ½±Ì°(€ALµ•Ñ•È°É•Í¥é”°™¥ÉÍÐÁ…¥¹Ð…¹…ÍÍ•ÐÍÑÉ•…µ¥¹œìÉ•ÑÉä¡…¹‘±”¸(´ÍÉŒ½Õ¤½µ…¥¹5•¹Ô¹©Ì¼¹ÍÌƒŠPµ…¥¸µ•¹ÔèÑ…±°•µÁÑäÁ…¹•°±•™Ð°½‰É„I½‰½Ð¥¸Ñ¡”(€•¹ÑÉ”½Ù•È„±½Ý¥¹œå…¸¡½±½É…´‰…Í”€¡±¥¡ÐÁ½½°°‰É¥¡Ð½É”°™…¥¹Ð(€±¥¡Ð½¹”¤°ÍÅÕ…É”•µÁÑäÁ…¹•°É¥¡Ð°‰¥œ•¹ÑÉ•A±…ä‰ÕÑÑ½¸(€€¡…ÍÍ•ÑÌ½Õ¤½Á±…äµ‰ÕÑÑ½¸¹Á¹œèÁ…¥¹Ñ•‰±Õ”Á±…Ñ”Ý¥Ñ ‰¥œA1d±•ÑÑ•É¥¹œ¥¸(€Ñ¡”1Õ­¥•ÍÐÕä™½¹Ð¤¸9¼Á…ÉÑ¥±•ÌèÑ¡”‰…Í”¥Ì™±…ÐML•½µ•ÑÉä€¡É¥ÍÀ(€•±±¥ÁÍ”½ÕÑ±¥¹”°¥¹¹•ÈÉ¥¹œ°Í…¹±¥¹•Ì°Íµ…±°½É”…¹„ÍÑÉ…¥¡Ðµ•‘•(€±¥¡Ð½¹”Ý¥Ñ Í…¹±¥¹•Ì¤¸A…¹•±Ì…É”-•¹¹•ä(€U$A…¬A9Ì¹¥¹”µÍ±¥•Ý¥Ñ ML‰½É‘•Èµ¥µ…”ìÑ¡”•µÁÑäÁ…¹•±Ì¡…Ù”¹¼(€½¹Ñ•¹Ð¸Q¡”½‰É„Á±…åÌ¥‘±”™É…µ•Ì€À´Ð™É½´½‰É…}…Ñ±…Ì¹Á¹œ…Ì„ML(€ÍÁÉ¥Ñ”¸(´ÍÉŒ½½¹™¥œ¹©ÌƒŠP‘•Í¥¸ÍÁ…”°Á…±•ÑÑ”°¥Í±…¹Í¥±¡½Õ•ÑÑ”°ÁÉ½À±…å½ÕÐ¸(´ÍÉŒ½Í•¹”½MÑ…•M•¹”¹©ÌƒŠPÍå¹Œµ…ÀÑ¡•¸Ñ•áÑÕÉ•ÌìÑ¥­•È°É½‰½Ð°Í¡…‘½Ü(€±…å•È°¥¹ÁÕÐ°™¥ÐìÍÉŒ½Í•¹”¼¨ƒŠPÍ­ä°É…‘”°¥Í±…¹°Í•¹•Éä°±½…‘¥¹œ¸(´ÍÉŒ½É½‰½Ð½½‰É„¹©ÌƒŠP…Ñ±…ÌÍ±¥¥¹œì¥‘±”½ÉÕ¸°½¹”µÍ¡½ÐÁÕ¹ °É½Õ¹‘•¡½Àì(€™½½ÐÍ¡…‘½ÜÁ±…•µ•¹Ð…¹Ñ¥±Ð€¡ÍÑÉ…¥¡Ð™¥Ð½˜Ñ¡”ÑÕÉ˜¤¸(´ÍÉŒ½Õ¤½µ½Ù•½¹ÑÉ½±Ì¹©Ì¼¹ÍÌ°ÁÉ•ÍÍ½¹ÑÉ½°¹©Ì°…ÑÑ…­	ÕÑÑ½¸¹©Ì¼¹ÍÌ°(€©ÕµÁ	ÕÑÑ½¸¹©Ì¼¹ÍÌƒŠPÉ•ÍÁ½¹Í¥Ù”½¹ÑÉ½±ÌÝ¥Ñ Í¡…É•ÁÉ•ÍÌ¡…¹‘±¥¹œì…±°(€Í¥é•™É½´Ùµ¥¸±…µÁÌ…¹…¹¡½É•Ñ¼Ñ¡”Í…™”µ…É•„¥¹Í•ÑÌ¸(´…ÍÍ•ÑÌ½¡…É…Ñ•ÉÌ½½‰É„¼ƒŠP¥‘±”½ÉÕ¸€¬ÁÕ¹ …Ñ±…Í•Ìì¡½ÀÉ•ÕÍ•ÌÉÕ¸Á½Í•Ìì(€½‰É…}Í¡…‘½Ü¹ÍÙœ€¡¡…¹µ‘É…Ý¸Í¡…‘½Ü…ÉÐ¤•áÁ½ÉÑ•Ñ¼½‰É…}Í¡…‘½Ü¹Á¹œ‰ä(€Ñ½½±Ì½É•¹‘•É}½‰É…}Í¡…‘½Ü¹Áä¸(´…ÍÍ•ÑÌ½Õ¤½­•¹¹•å}Õ¥}Á…¬¼ƒŠP-•¹¹•äU$A…¬€È¸À€¡À¤è½¹”Ý¡¥Ñ”‘•ÁÑ ‰ÕÑÑ½¸(€™½ÈÍÑ¥¬°…ÑÑ…¬…¹©ÕµÀ°Á±ÕÌÑ¡”ÕÀ…ÉÉ½Ü™½È©ÕµÀ¸(´…ÍÍ•ÑÌ½Õ¤½¥½¹Ì½ÁÕ¹ ¹ÍÙœƒŠP¡…¹µ‘É…Ý¸…ÉÑ½½¸™¥ÍÐ±åÁ ™½ÈÑ¡”…ÑÑ…¬(€‰ÕÑÑ½¸è™½ÕÈ‘¥¥ÑÌ½¹±ä€¡Ñ¡É•”ÕÉ±•™¥¹•ÉÌÝ¥Ñ É½½Ù•Ì…¹Ñ¡”Ñ¡Õµˆ(€™½±‘•…É½ÍÌÑ¡”™É½¹Ð¤°É½Õ¹‘•Ñ¥±Ñ•Í¡…Á•Ì°Í…µ”É¥´½¡¥¡±¥¡Ð½™¥±°(€±…å•ÉÌ…ÌÑ¡”©ÕµÀ…ÉÉ½Ü€¡Ñ¡”U$Á…¬¡…Ì¹¼ÁÕ¹ Íåµ‰½°¤¸(´…ÍÍ•ÑÌ½Í•¹”½ÑÉ•”¹Á¹œƒŠPÁ…¥¹Ñ•ÑÉ•”Ý¥Ñ Ñ¡É•”‰É…¹¡•Ì¸ÑÉ•”µµ¥¹Á¹œ¥Ì(€Ñ¡”Ù…É¥…¹Ð™½ÈÑ¡”•¹ÑÉ”ÑÉ•”èÑ½½±Ì½•É…Í•}ÑÉ••}µ¥‘‘±•}‰É…¹ ¹Áä•É…Í•Ì(€Ñ¡”µ¥‘‘±”‰É…¹ °¥ÑÌ©Õ¹Ñ¥½¸…¹¥ÑÌÝ¡½±”‰…Í”€¡‘½Ý¸Ñ¼Ñ¡”ÑÉÕ¹¬Ñ½À¤(€Ý¥Ñ „‘¥™™ÕÍ¥½¸™¥±°½˜Ñ¡”ÍÕÉÉ½Õ¹‘¥¹œ…¹½ÁäÉ••¸°Ñ¡•¸‘É…ÝÌÑ¡”¹•Ü(€‘••ÀÑÉÕ¹¬µÑ½À½ÕÑ±¥¹”‰•ÑÝ••¸Ñ¡”ÑÝ¼Í¥‘”‰É…¹¡•Ì¸(´Ñ½½±Ì½µ…­•}Á±…å}‰ÕÑÑ½¸¹ÁäƒŠP‘É…ÝÌ…ÍÍ•ÑÌ½Õ¤½Á±…äµ‰ÕÑÑ½¸¹Á¹œ¸((ŒŒUÍ•ÈÉÕ±•Ì(´1…¹‘Í…Á”…É¥…ÑÕÉ”ÍÑå±”ì™±…Ð°‘•™¥¹•…ÉÑ½½¸Í¡…‘½ÜìÁ…¥¹Ñ•‰…­É½Õ¹(€™¥±±Ì•Ù•ÉäÙ¥•ÝÁ½ÉÐìµ…¥¸µ•¹Ô¥ÌÑ¡”™¥ÉÍÐÍÉ••¸ìÍÕ‰Ñ±”½±½ÕÈÉ…‘” no
+  drawn sun.
 - Stable 60 FPS on mobile; non-blocking textures, never a blank screen;
   controls clear, comfortable and inside the safe area; preserve the art.
