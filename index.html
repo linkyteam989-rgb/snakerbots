@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Snakerbots</title>
+  <!-- Menu scene styles only. The game-control stylesheets (moveControls,
+       attackButton, jumpButton) belong to the game scene (src/game.js) and
+       are injected when the player presses Play. -->
+  <link rel="stylesheet" href="./src/ui/mainMenu.css" />
+  <script src="builda-sdk.js"></script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --capsule-top: 8px;
+      --capsule-right: 12px;
+      --capsule-width: 88px;
+      --capsule-height: 32px;
+      /* Shared control metrics. Movement sits bottom-left, actions bottom-right,
+         as Apple's game-control guidance and the big mobile action games do:
+         the secondary action (jump) is in the corner where the right thumb
+         rests, and the primary action (attack) sits in a thumb arc above-left
+         of it. Jump is a bit bigger than attack. Everything scales from vmin
+         and keeps clear of the safe-area insets. */
+      --ui-edge: clamp(12px, 2.6vmin, 28px);
+      --attack-size: clamp(64px, 18.2vmin, 108px);
+      --attack-hit: calc(var(--attack-size) * 1.24);
+      --attack-gap: var(--ui-edge);
+      /* Attack centre is offset diagonally from the jump centre by the same
+         amount on both axes; the offset grows with the hit rings plus a small
+         gap, so the two circular touch areas never overlap at any size. */
+      --jump-size: clamp(72px, 20.8vmin, 124px);
+      --jump-hit: calc(var(--jump-size) * 1.24);
+      --jump-offset: calc((var(--attack-hit) + var(--jump-hit)) * 0.34 + 4px);
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #f7cfc7;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #app {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      background: #f7cfc7;
+    }
+    /* The menu scene is the first screen (src/ui/mainMenu.css). The game
+       canvas is created inside #app only when the Play button is pressed. */
+    #fps-meter {
+      position: fixed;
+      /* Debug readout sits in the top-left safe corner, out of the thumb
+         zones, so it never competes with the movement stick or the actions. */
+      left: calc(var(--safe-left) + 10px);
+      top: calc(var(--safe-top) + 8px);
+      z-index: 22;
+      min-width: 54px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: rgba(28, 20, 38, 0.32);
+      color: rgba(255, 255, 255, 0.88);
+      font: 600 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      text-align: left;
+      pointer-events: none;
+    }
+    /* Visible loading / failure layer. It sits above the canvas so the page can
+       never show an empty black frame while textures load or if boot fails. It
+       fades out after the stage's first painted frame. */
+    #boot-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, #dfd2d7 0%, #e6cdd7 42%, #ceb5d1 72%, #a894b3 100%);
+      transition: opacity 320ms ease, visibility 320ms ease;
+      pointer-events: none;
+    }
+    #boot-fallback.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    /* The hidden layer must not keep its pulsing dot animating every frame. */
+    #boot-fallback.is-hidden #boot-dot {
+      animation: none;
+    }
+    #boot-fallback.is-error {
+      pointer-events: auto;
+    }
+    #boot-island {
+      position: absolute;
+      left: 50%;
+      bottom: 14%;
+      width: min(64vw, 860px);
+      height: min(24vh, 210px);
+      transform: translateX(-50%);
+      border-radius: 50% 50% 44% 44% / 38% 38% 62% 62%;
+      background: linear-gradient(180deg, #7cb84e 0%, #74b845 15%, #8a5630 16%, #6b3f22 100%);
+      box-shadow: 0 18px 34px rgba(70, 40, 80, 0.22);
+      opacity: 0.92;
+    }
+    #boot-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: calc(100vw - 48px);
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(38, 26, 46, 0.55);
+      color: rgba(255, 255, 255, 0.94);
+      font: 600 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: 0.01em;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    #boot-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffd9e5;
+      animation: boot-pulse 1.1s ease-in-out infinite;
+    }
+    #boot-fallback.is-error #boot-dot {
+      animation: none;
+      background: #ffb3a7;
+    }
+    #boot-retry {
+      pointer-events: auto;
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: #ffd9e5;
+      color: #3a2338;
+      font: 700 12px/1.2 inherit;
+      cursor: pointer;
+    }
+    @keyframes boot-pulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    /* Small, non-blocking notice for failed textures once the stage is already
+       visible. It never covers the scene and offers an in-place retry. */
+    #asset-notice {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--safe-bottom) + 16px);
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+      padding: 7px 9px 7px 15px;
+      border-radius: 999px;
+      background: rgba(38, 26, 46, 0.62);
+      color: rgba(255, 255, 255, 0.95);
+      font: 600 12px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      box-shadow: 0 8px 22px rgba(20, 10, 25, 0.22);
+      pointer-events: auto;
+    }
+    #asset-notice[hidden] { display: none; }
+    #asset-notice button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: #ffd9e5;
+      color: #3a2338;
+      font: 700 12px/1.2 inherit;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="boot-fallback" role="status" aria-live="polite">
+    <div id="boot-island"></div>
+    <div id="boot-card">
+      <span id="boot-dot" aria-hidden="true"></span>
+      <span id="boot-message">Cargando escenario…</span>
+      <button id="boot-retry" type="button" hidden>Reintentar</button>
+    </div>
+  </div>
+  <div id="asset-notice" role="status" aria-live="polite" hidden>
+    <span>Algunos recursos no cargaron.</span>
+    <button id="asset-notice-retry" type="button">Reintentar</button>
+  </div>
+  <div id="app"></div>
+  <script>
+    // Fallback guard shared by the inline checks below. Shows a clear error and
+    // a retry button instead of leaving a silent/blank stage when the module
+    // graph or the very first paint never completes.
+    window.__buildaBootFail = function () {
+      if (window.__buildaStageReady) return;
+      var layer = document.getElementById('boot-fallback');
+      if (!layer) return;
+      layer.classList.remove('is-hidden');
+      layer.classList.add('is-error');
+      var msg = document.getElementById('boot-message');
+      var retry = document.getElementById('boot-retry');
+      if (msg) msg.textContent = 'El escenario no pudo cargarse.';
+      if (retry) {
+        retry.hidden = false;
+        retry.onclick = function () { window.location.reload(); };
+      }
+    };
+    window.addEventListener('error', function (event) {
+      // Ignore handled asset/resource noise; only surface script failures.
+      if (event && (event.error || event.message)) window.__buildaBootFail();
+    });
+    // If the stage has not revealed itself in time, offer a retry even when no
+    // error event was emitted (blocked fetch, stalled module graph).
+    window.__buildaBootTimer = setTimeout(function () {
+      if (!window.__buildaStageReady) window.__buildaBootFail();
+    }, 20000);
+  </script>
+  <script type="module" src="./src/main.js" onerror="window.__buildaBootFail()"></script>
+</body>
+</html>
