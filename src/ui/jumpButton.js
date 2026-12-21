@@ -1,4 +1,4 @@
-// Jump button, sitting directly left of the attack button.
+// Jump button: the secondary action, fixed to the bottom-right corner.
 //
 // Same hit-testing and pressed-feedback rules as every corner control; the
 // white depth button and the arrow icon come from the saved Kenney UI pack.

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Attack icon: cartoon clenched fist, built with the same three layers as
+     the jump arrow (arrow_basic_n.png): 4 px grey rim (#989aaf), 4 px white
+     inner highlight (#ffffff) and light grey fill (#dadce7). The CSS applies
+     the same brightness filter to both icons, so they match on the button.
+     Shape: a cartoon glove fist with four digits only (three curled fingers
+     on top with clear valleys between the knuckles, and the thumb folded
+     across the front), a short wrist below, rounded tilted shapes and curved
+     creases instead of straight boxes. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- rim pass: 16 px outline = 8 px outside every shape -->
+  <g fill="#989aaf" stroke="#989aaf" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="21" y="45" width="23" height="10.5" rx="5.25" transform="rotate(-4 32.5 50)"/>
+    <rect x="12" y="24" width="40" height="26" rx="12" transform="rotate(-3 32 37)"/>
+    <ellipse cx="19" cy="22" rx="7.2" ry="9.5" transform="rotate(-9 19 22)"/>
+    <ellipse cx="31" cy="18.5" rx="7.4" ry="10.5"/>
+    <ellipse cx="43" cy="21" rx="7.2" ry="9.5" transform="rotate(9 43 21)"/>
+    <ellipse cx="21" cy="43.5" rx="12" ry="6.6" transform="rotate(-12 21 43.5)"/>
+  </g>
+  <!-- highlight pass: 8 px white outline = 4 px band inside the rim -->
+  <g fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="21" y="45" width="23" height="10.5" rx="5.25" transform="rotate(-4 32.5 50)"/>
+    <rect x="12" y="24" width="40" height="26" rx="12" transform="rotate(-3 32 37)"/>
+    <ellipse cx="19" cy="22" rx="7.2" ry="9.5" transform="rotate(-9 19 22)"/>
+    <ellipse cx="31" cy="18.5" rx="7.4" ry="10.5"/>
+    <ellipse cx="43" cy="21" rx="7.2" ry="9.5" transform="rotate(9 43 21)"/>
+    <ellipse cx="21" cy="43.5" rx="12" ry="6.6" transform="rotate(-12 21 43.5)"/>
+  </g>
+  <!-- fill pass: light grey shapes leave the white grooves between the fingers -->
+  <g fill="#dadce7">
+    <rect x="21" y="45" width="23" height="10.5" rx="5.25" transform="rotate(-4 32.5 50)"/>
+    <rect x="12" y="24" width="40" height="26" rx="12" transform="rotate(-3 32 37)"/>
+    <ellipse cx="19" cy="22" rx="7.2" ry="9.5" transform="rotate(-9 19 22)"/>
+    <ellipse cx="31" cy="18.5" rx="7.4" ry="10.5"/>
+    <ellipse cx="43" cy="21" rx="7.2" ry="9.5" transform="rotate(9 43 21)"/>
+    <ellipse cx="21" cy="43.5" rx="12" ry="6.6" transform="rotate(-12 21 43.5)"/>
+  </g>
+  <!-- curved white creases: the two grooves between the three fingers and the
+       curve along the top of the folded thumb -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="2.6">
+    <path d="M25.2 14.6 C26.8 17.6 27.1 21.4 26.4 25.6"/>
+    <path d="M36.8 13.6 C38.4 16.6 38.6 20.6 37.8 24.8"/>
+    <path d="M11.4 42.4 C14.6 36.8 21 34.8 27 36.4 C29.8 37.2 32 38.4 33.6 40.2"/>
+  </g>
+</svg>

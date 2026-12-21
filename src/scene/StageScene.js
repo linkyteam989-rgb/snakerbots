@@ -86,11 +86,10 @@ export class StageScene {
     try {
       this.character = new CobraRobot();
       this.character.setInput(this.moveInput);
-      // Contact shadow: a flat cartoon blob texture drawn directly on the
-      // island under the robot, in its own layer between the turf and the
-      // character. It is sized and placed by a precomputed track table so it
-      // always lies inside the grass band; no mask, stencil or filter is
-      // involved, and per frame it only receives position and rotation.
+      // Contact shadow: a hand-drawn cartoon puddle texture drawn directly on
+      // the island under the robot's feet, in its own layer between the turf
+      // and the character. No mask, stencil or filter is involved, and per
+      // frame it only receives position and rotation.
       this.world.addChild(this.character.shadow);
       this.world.addChild(this.character.root);
     } catch (error) {

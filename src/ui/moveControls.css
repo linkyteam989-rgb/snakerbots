@@ -10,9 +10,10 @@
   /* Sized from the shorter screen side so phones get a comfortable thumb
      target and large screens do not get a giant control. The hit ring scales
      with it, so the reachable area is never lost. */
-  --stick-size: clamp(96px, 27vmin, 156px);
+  --stick-size: clamp(92px, 25vmin, 150px);
   --stick-hit: calc(var(--stick-size) * 1.32);
-  --stick-gap: clamp(10px, 2.2vmin, 26px);
+  /* Same corner margin as the action buttons, from the shared :root metrics. */
+  --stick-gap: var(--ui-edge, clamp(10px, 2.2vmin, 26px));
   position: fixed;
   left: calc(var(--safe-left, 0px) + var(--stick-gap));
   bottom: calc(var(--safe-bottom, 0px) + var(--stick-gap));

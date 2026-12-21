@@ -142,6 +142,8 @@ export function createMoveControls(onChange) {
   };
 
   const onKeyDown = (event) => {
+    // The main menu is open: the game is not running yet, so ignore movement.
+    if (document.body.classList.contains('in-menu')) return;
     const target = event.target;
     if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
       return;

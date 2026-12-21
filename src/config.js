@@ -39,7 +39,7 @@ export const COLORS = {
   dirtLight: 0xa2683a,
   dirtDark: 0x6b3f22,
   dirtDeep: 0x53301a,
-  shadow: 0x2c4d1d,
+  shadow: 0x2b1f3a,
   rock: 0x8b8f8a,
   rockDark: 0x6c716b,
   rockLight: 0xa8aca6,
@@ -83,7 +83,9 @@ export const SCENERY = [
   { type: 'tree', x: 354, y: 556, scaleX: 0.655, scaleY: 0.56, depth: 'mid', flip: true, rotation: -2.8 },
   { type: 'bush', x: 530, y: 580.8, scaleX: 0.35, scaleY: 0.44, depth: 'mid', flip: true, rotation: 2.5 },
   { type: 'rock', x: 722.7, y: 564.5, scale: 0.194, depth: 'mid', flip: true },
-  { type: 'tree', x: 841.7, y: 557.3, scaleX: 0.585, scaleY: 0.475, depth: 'mid', flip: false, rotation: 2 },
+  // Centre tree: uses the variant texture without the middle branch, so it
+  // forks into two branches instead of three at the canopy junction.
+  { type: 'tree', texture: 'treeMid', x: 841.7, y: 557.3, scaleX: 0.585, scaleY: 0.475, depth: 'mid', flip: false, rotation: 2 },
   { type: 'bush', x: 941.4, y: 573, scaleX: 0.39, scaleY: 0.36, depth: 'mid', flip: true, rotation: 2.5 },
   { type: 'tree', x: 1135.6, y: 558.8, scaleX: 0.53, scaleY: 0.6, depth: 'mid', flip: true, rotation: 1.5 },
   { type: 'bush', x: 1213.6, y: 577, scaleX: 0.18, scaleY: 0.24, depth: 'mid', flip: false, rotation: -2.5 },
@@ -98,6 +100,15 @@ export const SCENERY = [
 export const TEXTURES = {
   tree: {
     url: 'assets/scene/tree.png',
+    anchor: [0.476, 0.997],
+    contact: 0.16,
+    bounds: [0.147, 0.855],
+  },
+  // Same tree with the middle branch erased (tools/erase_tree_middle_branch.py:
+  // the branch and its junction are painted over with the canopy green). Only
+  // the centre tree uses it.
+  treeMid: {
+    url: 'assets/scene/tree-mid.png',
     anchor: [0.476, 0.997],
     contact: 0.16,
     bounds: [0.147, 0.855],

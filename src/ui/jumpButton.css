@@ -1,13 +1,11 @@
-/* Fixed jump button, bottom-right, directly left of the attack control.
-   Sizing and the gap to the edge use the same responsive variables as the
-   stick and attack button; the extra gap between the two buttons is derived
-   from the attack hit ring, so their touch areas can never overlap. */
+/* Fixed jump button, bottom-right corner under the right thumb. The attack
+   button sits raised above-left of it, offset diagonally by --jump-offset on
+   both axes, so the circular touch areas never overlap. Both buttons share
+   the same corner margin. */
 
 .jump-zone {
   position: fixed;
-  right: calc(
-    var(--safe-right, 0px) + var(--attack-gap) + var(--attack-hit) + var(--jump-gap)
-  );
+  right: calc(var(--safe-right, 0px) + var(--attack-gap));
   bottom: calc(var(--safe-bottom, 0px) + var(--attack-gap));
   width: var(--jump-hit);
   height: var(--jump-hit);

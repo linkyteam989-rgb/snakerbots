@@ -96,7 +96,9 @@ export function createSceneryPlaceholders() {
   const nodes = [];
 
   const props = SCENERY.map((item, index) => {
-    const info = TEXTURES[item.type];
+    // `texture` selects a variant texture (e.g. treeMid) while `type` keeps
+    // the prop behaviour (motion, placeholder, depth).
+    const info = TEXTURES[item.texture ?? item.type];
     return {
       ...item,
       index,
