@@ -3,7 +3,7 @@
 // The menu screen (src/main.js + src/ui/mainMenu.*) is DOM and CSS only: it
 // never loads Pixi, the stage textures, the control styles or the game clock.
 // Everything the playfield needs is created here, once, and only after Play:
-// WebGL renderer, stage, robot, touch controls, FPS meter, resize handling
+// WebGL renderer, stage, character, touch controls, FPS meter, resize handling
 // and the streamed textures (backdrop, props, atlases). The menu DOM is
 // already destroyed when this module starts, so the two scenes never share
 // resources or fight for the CPU.
@@ -123,7 +123,7 @@ export async function startGame({ onFirstFrame, onAssetsDone, onContextLost, onC
   const fpsMeter = createFpsMeter();
   scene.onFrame = (deltaMS) => fpsMeter.tick(deltaMS);
   // The movement stick, attack and jump buttons are mounted with the game.
-  // Before the robot finishes loading the analog input is stored and applied
+  // Before the character finishes loading the analog input is stored and applied
   // on its first frame, while attack and jump presses are ignored until the
   // rig is ready.
   createMoveControls((value) => scene.setMoveInput(value));

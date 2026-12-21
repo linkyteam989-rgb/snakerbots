@@ -1,0 +1,94 @@
+/* Fixed movement stick, bottom-left.
+   Only the compact corner zone takes pointer input; the rest of the screen is
+   untouched, so the canvas, notices and host capsule behave exactly as before.
+   The base uses the supplied Kenney "depth" round button as a soft recessed
+   track (semi-transparent so the island shows through) and the knob reuses the
+   matching raised button, scaled down. The base never moves; the knob follows
+   the finger and springs back on release. */
+
+.move-stick-zone {
+  /* Sized from the shorter screen side so phones get a comfortable thumb
+     target and large screens do not get a giant control. The hit ring scales
+     with it, so the reachable area is never lost. */
+  --stick-size: clamp(92px, 25vmin, 150px);
+  --stick-hit: calc(var(--stick-size) * 1.32);
+  /* Same corner margin as the action buttons, from the shared :root metrics. */
+  --stick-gap: var(--ui-edge, clamp(10px, 2.2vmin, 26px));
+  position: fixed;
+  left: calc(var(--safe-left, 0px) + var(--stick-gap));
+  bottom: calc(var(--safe-bottom, 0px) + var(--stick-gap));
+  width: var(--stick-hit);
+  height: var(--stick-hit);
+  z-index: 20;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.move-stick-zone.is-dragging,
+.move-stick.is-dragging {
+  cursor: grabbing;
+}
+
+.move-stick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--stick-size);
+  height: var(--stick-size);
+  margin: calc(var(--stick-size) * -0.5) 0 0 calc(var(--stick-size) * -0.5);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 255, 255, 0.1),
+    rgba(32, 22, 40, 0.34)
+  );
+  box-shadow: 0 10px 24px rgba(40, 20, 40, 0.16);
+  pointer-events: none;
+  transition: box-shadow 130ms ease;
+}
+
+.move-stick::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: url('../../assets/ui/kenney_ui_pack/PNG/Grey/Double/button_round_depth_border.png')
+    center / 100% 100% no-repeat;
+  opacity: 0.5;
+  transition: opacity 120ms ease;
+}
+
+.move-stick.is-active {
+  box-shadow:
+    0 10px 24px rgba(40, 20, 40, 0.18),
+    0 0 0 1px rgba(255, 235, 246, 0.1);
+}
+
+.move-stick.is-active::before {
+  opacity: 0.72;
+}
+
+.move-stick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--stick-size) * 0.446);
+  height: calc(var(--stick-size) * 0.446);
+  margin: calc(var(--stick-size) * -0.223) 0 0 calc(var(--stick-size) * -0.223);
+  border-radius: 50%;
+  background: url('../../assets/ui/kenney_ui_pack/PNG/Grey/Double/button_round_depth_flat.png')
+    center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 7px rgba(40, 20, 40, 0.22));
+  transform: translate3d(0, 0, 0);
+  transition: transform 170ms cubic-bezier(0.18, 0.89, 0.32, 1.18);
+  /* Keep the knob on its own compositor layer, so dragging only moves it. */
+  will-change: transform;
+  pointer-events: none;
+}
+
+.move-stick.is-dragging .move-stick-knob {
+  transition: none;
+}

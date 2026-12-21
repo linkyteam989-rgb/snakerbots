@@ -6,7 +6,7 @@
    - Hologram base under the character: a flat, computed-looking projector
      pad made of simple geometry: a crisp cyan ellipse outline, a thinner
      inner ring, fine horizontal scanlines, a small bright core, and a light
-     cone with straight edges and scanlines that rises behind the cobra. No
+     cone with straight edges and scanlines that rises behind the character. No
      blur and no soft glow bloom, so it does not look painted by AI. All of
      it is CSS geometry on the same layers as the sprite, not a UI image and
      not a frame. There are no floating particles.
@@ -14,9 +14,9 @@
      Cobra Robot colours (dark outline, flat blue body, flat darker band at
      the bottom) with the word PLAY big in the Luckiest Guy font. It is one
      image, so the button keeps the same drawn look at every size.
-   Character art: cobra_atlas.png (7 x 2 grid of 364 x 314 cells). Row 0,
-   cells 0-4 are the five idle frames, shown as a CSS sprite animation at the
-   game's idle rate (7 fps).
+   Character art: cat_menu.png (8 idle frames of 300 x 300 cells, built by
+   tools/make_cat_rig.py from the rig parts), shown as a CSS sprite
+   animation at 6.7 fps.
    Layout from the sketch: empty panel left, character over its hologram base
    in the centre, empty panel right, big Play button centred at the bottom.
    Both panels are the same size. */
@@ -98,55 +98,58 @@ body.in-menu .jump-zone {
   padding: clamp(4px, 1.4vh, 16px) 0 clamp(4px, 1.4vh, 14px);
 }
 
-/* Cobra Robot: a 364 x 314 frame that holds the idle sprite and the ground
-   shadow. The frame is the exact cell box, so the shadow position below is
-   measured against the cobra art itself. */
-.main-menu__cobra {
+/* Hero: a square 300 x 300 frame that holds the idle sprite and the
+   hologram base. The frame is the exact cell box, so the base position below
+   is measured against the character art itself. */
+.main-menu__hero {
   position: relative;
   flex: 1 1 0;
   min-height: 0;
   max-width: 100%;
-  aspect-ratio: 364 / 314;
+  aspect-ratio: 1 / 1;
   pointer-events: none;
   user-select: none;
 }
 
-/* Idle animation: one cell shown at a time from the 7 x 2 atlas. Frames 0-4
-   sit in row 0, so the five stops below walk the horizontal position one
-   cell (1/6 of the free travel) at a time. */
-.main-menu__cobra-sprite {
+/* Idle animation: one cell shown at a time from the 8-frame strip. With a
+   background size of 800% there are 7 cells of free travel; each stop moves
+   one cell (1/7 = 14.2857 %) to the right. */
+.main-menu__hero-sprite {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-image: url('../../assets/characters/cobra/cobra_atlas.png');
+  background-image: url('../../assets/characters/cat/cat_menu.png');
   background-repeat: no-repeat;
-  background-size: 700% 200%;
+  background-size: 800% 100%;
   background-position: 0% 0%;
-  animation: menu-cobra-idle 0.714s step-end infinite;
+  animation: menu-hero-idle 1.2s step-end infinite;
 }
 
-@keyframes menu-cobra-idle {
+@keyframes menu-hero-idle {
   0% { background-position: 0% 0%; }
-  20% { background-position: 16.6667% 0%; }
-  40% { background-position: 33.3333% 0%; }
-  60% { background-position: 50% 0%; }
-  80% { background-position: 66.6667% 0%; }
+  12.5% { background-position: 14.2857% 0%; }
+  25% { background-position: 28.5714% 0%; }
+  37.5% { background-position: 42.8571% 0%; }
+  50% { background-position: 57.1429% 0%; }
+  62.5% { background-position: 71.4286% 0%; }
+  75% { background-position: 85.7143% 0%; }
+  87.5% { background-position: 100% 0%; }
   100% { background-position: 0% 0%; }
 }
 
-/* Hologram base: a flat, computed-looking projector pad under the cobra.
+/* Hologram base: a flat, computed-looking projector pad under the character.
    It is drawn only with geometry: a crisp cyan ellipse outline, fine
    horizontal scanlines inside it, a thinner inner ring and a small core.
    No blur and no soft bloom, so the edges stay sharp like a drawn diagram.
-   It sits behind the sprite, centred under the body (the snake rests on
-   x 77-243 of the 364 px cell). */
+   It sits behind the sprite, centred under the feet (the boots rest around
+   x 48 % of the 300 px cell). */
 .main-menu__base {
   position: absolute;
   z-index: 0;
-  left: 44%;
-  bottom: 2%;
-  width: 100%;
-  height: 25%;
+  left: 48%;
+  bottom: 3%;
+  width: 96%;
+  height: 24%;
   transform: translate(-50%, 24%);
   box-sizing: border-box;
   border: 1.5px solid rgba(126, 226, 255, 0.9);
@@ -191,15 +194,15 @@ body.in-menu .jump-zone {
   );
 }
 
-/* Light cone that rises from the base behind the cobra: straight clip-path
+/* Light cone that rises from the base behind the character: straight clip-path
    edges and the same scanlines as the pad, with no blur, so it looks
-   projected by a machine. It starts at the base centre (44% across the
+   projected by a machine. It starts at the base centre (48% across the
    frame) and widens toward the pad. */
-.main-menu__cobra::before {
+.main-menu__hero::before {
   content: '';
   position: absolute;
   z-index: 0;
-  left: 44%;
+  left: 48%;
   bottom: -10%;
   width: 86%;
   height: 126%;

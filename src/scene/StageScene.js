@@ -4,7 +4,7 @@ import { createBackground, createSkyPlaceholder } from './sky.js';
 import { createIsland } from './island.js';
 import { createSceneryPlaceholders } from './scenery.js';
 import { createColorGrade } from './colorGrade.js';
-import { CobraRobot } from '../robot/cobra.js';
+import { CatCharacter } from '../character/cat.js';
 
 // Owns the static stage: sky, floating platform and scenery props. The map is
 // built and painted synchronously with vector placeholders; textures are a
@@ -81,10 +81,11 @@ export class StageScene {
       this.sceneryUpdate = null;
     }
 
-    // Cobra Robot stands on the island, in front of the props and under the
-    // colour grade. The sprite stays empty until its atlas arrives.
+    // Cat ninja robot (rigged parts) stands on the island, in front of the
+    // props and under the colour grade. Its sprites stay empty until the rig
+    // textures arrive.
     try {
-      this.character = new CobraRobot();
+      this.character = new CatCharacter();
       this.character.setInput(this.moveInput);
       // Contact shadow: a hand-drawn cartoon puddle texture drawn directly on
       // the island under the robot's feet, in its own layer between the turf
@@ -93,7 +94,7 @@ export class StageScene {
       this.world.addChild(this.character.shadow);
       this.world.addChild(this.character.root);
     } catch (error) {
-      console.error('[Snakerbots] Cobra Robot failed to instantiate', error);
+      console.error('[Snakerbots] character failed to instantiate', error);
       this.character = null;
     }
 
@@ -146,19 +147,19 @@ export class StageScene {
 
     // The character streams in with the rest: it is optional for the stage but
     // required for play, so a failure is reported to the retry notice.
-    const robotJob = this.character
+    const characterJob = this.character
       ? this.character
         .load()
         .then((ok) => {
-          if (!ok) failures.push('cobra');
+          if (!ok) failures.push('cat');
         })
         .catch((error) => {
-          console.error('[Snakerbots] Cobra Robot load failed', error);
-          failures.push('cobra');
+          console.error('[Snakerbots] character load failed', error);
+          failures.push('cat');
         })
       : Promise.resolve();
 
-    await Promise.all([skyJob, sceneryJob, robotJob]);
+    await Promise.all([skyJob, sceneryJob, characterJob]);
 
     const unique = [...new Set(failures)];
     try {

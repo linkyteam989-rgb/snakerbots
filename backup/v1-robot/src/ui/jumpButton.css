@@ -1,0 +1,63 @@
+/* Fixed jump button, bottom-right corner under the right thumb. The attack
+   button sits raised above-left of it, offset diagonally by --jump-offset on
+   both axes, so the circular touch areas never overlap. Both buttons share
+   the same corner margin. */
+
+.jump-zone {
+  position: fixed;
+  right: calc(var(--safe-right, 0px) + var(--attack-gap));
+  bottom: calc(var(--safe-bottom, 0px) + var(--attack-gap));
+  width: var(--jump-hit);
+  height: var(--jump-hit);
+  z-index: 21;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.jump-zone:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.65);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+.jump-button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--jump-size);
+  height: var(--jump-size);
+  margin: calc(var(--jump-size) * -0.5) 0 0 calc(var(--jump-size) * -0.5);
+  border-radius: 50%;
+  background: url('../../assets/ui/kenney_ui_pack/PNG/Grey/Double/button_round_depth_flat.png')
+    center / 100% 100% no-repeat;
+  box-shadow: 0 6px 16px rgba(40, 20, 40, 0.22);
+  filter: brightness(1);
+  transform: scale(1);
+  transition: transform 90ms ease-out, filter 90ms ease-out;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.jump-button::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  height: 46%;
+  transform: translate(-50%, -50%);
+  background: url('../../assets/ui/kenney_ui_pack/PNG/Grey/Double/arrow_basic_n.png')
+    center / contain no-repeat;
+  /* The pack's arrow is near-white; darken it so it stays crisp on the white
+     button, matching the dark rim of the shared depth artwork. */
+  filter: brightness(0.42) drop-shadow(0 1px 2px rgba(30, 20, 40, 0.32));
+}
+
+.jump-zone.is-pressed .jump-button {
+  transform: scale(0.9);
+  filter: brightness(0.92) saturate(1.04);
+}

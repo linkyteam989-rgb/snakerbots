@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cobra Robot contact shadow: hand-drawn cartoon shadow, no outline.
+     480 x 120 viewBox = 240 x 60 design px at 2 tex px per design px,
+     drawn in game at scale 0.5. One puddle ~192 x 31 design px, centred
+     on the feet. Flat translucent plum fill at 36 % opacity (slightly under
+     the 40-50 % cartoon range, so the turf shows through), soft antialiased edge. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="120" viewBox="0 0 480 120">
+  <g transform="translate(-0.5 -3.5)" fill="#2b1f3a" fill-opacity="0.36">
+    <!-- single uneven hand-drawn puddle, flat-ish ends -->
+    <path d="M 72 64
+             C 68 56 84 46 104 46
+             C 120 44 128 38 150 40
+             C 168 34 190 42 214 42
+             C 238 34 252 38 274 40
+             C 296 36 318 44 334 46
+             C 356 40 374 46 392 52
+             C 404 56 412 62 408 68
+             C 410 74 396 80 378 82
+             C 362 86 344 80 324 84
+             C 300 92 282 86 260 86
+             C 236 94 216 88 196 86
+             C 176 92 158 84 140 84
+             C 118 88 100 80 86 74
+             C 78 72 72 68 72 64 Z"/>
+  </g>
+</svg>

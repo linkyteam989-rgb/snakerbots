@@ -1,0 +1,77 @@
+/* Fixed attack button: the primary action, biggest button, in a thumb arc
+   above-left of the corner button. Its centre is offset diagonally from the
+   corner button centre (now jump) by --jump-offset on both axes, so the
+   circular touch areas never overlap. The size, hit ring and safe-area margin
+   come from the shared responsive variables on :root (index.html), so every
+   control scales together and stays clear of notches and gesture bars.
+   The button face is the white Kenney depth button; its glyph is a fist
+   (assets/ui/icons/punch.svg) in the same Kenney style, 4 px rim and darkening
+   filter as the jump arrow. It sits a bit bigger (50 % of the button against
+   the arrow's 46 %). Only the hit ring takes the touch. */
+
+.attack-zone {
+  position: fixed;
+  right: calc(
+    var(--safe-right, 0px) + var(--attack-gap) + var(--jump-hit) / 2 +
+      var(--jump-offset) - var(--attack-hit) / 2
+  );
+  bottom: calc(
+    var(--safe-bottom, 0px) + var(--attack-gap) + var(--jump-hit) / 2 +
+      var(--jump-offset) - var(--attack-hit) / 2
+  );
+  width: var(--attack-hit);
+  height: var(--attack-hit);
+  z-index: 21;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.attack-zone:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.65);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+.attack-button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--attack-size);
+  height: var(--attack-size);
+  margin: calc(var(--attack-size) * -0.5) 0 0 calc(var(--attack-size) * -0.5);
+  border-radius: 50%;
+  background: url('../../assets/ui/kenney_ui_pack/PNG/Grey/Double/button_round_depth_flat.png')
+    center / 100% 100% no-repeat;
+  box-shadow: 0 6px 16px rgba(40, 20, 40, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: brightness(1);
+  transform: scale(1);
+  transition: transform 90ms ease-out, filter 90ms ease-out;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.attack-button::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 50%;
+  transform: translate(-50%, -50%);
+  background: url('../../assets/ui/icons/punch.svg') center / contain no-repeat;
+  /* Same treatment as the jump arrow: the icon is light grey and the filter
+     darkens it so it stays crisp on the white button. */
+  filter: brightness(0.42) drop-shadow(0 1px 2px rgba(30, 20, 40, 0.32));
+}
+
+.attack-zone.is-pressed .attack-button {
+  transform: scale(0.9);
+  filter: brightness(0.92) saturate(1.04);
+}

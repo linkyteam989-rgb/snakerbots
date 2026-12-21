@@ -1,0 +1,552 @@
+/* Standalone builder-selection screen.
+   Visual guide: soft light-blue backdrop, turquoise circle buttons/panels with
+   black contours, white card interiors, mint accents, black bold serif text.
+   Panels and buttons are nine-sliced from assets/ui/circle-nine.png through
+   src/ui/nineSlice.js, so their rounded borders scale without deforming.
+   Layout follows the sketch: tall roster left, doll centre, square info right,
+   Play bottom-right. */
+
+.menu-screen {
+  --ink: #101416;
+  --ink-soft: #173038;
+  --blue: #a8d0dc;
+  --turquoise: #5aa6b8;
+  --mint: #dcebe9;
+  --paper: #ffffff;
+  --line: #c9d9dd;
+  --ui-serif: ui-serif, Georgia, "Noto Serif", "Times New Roman", serif;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vh, 12px);
+  padding: calc(var(--safe-top) + 8px) calc(var(--safe-right) + 10px)
+    calc(var(--safe-bottom) + 8px) calc(var(--safe-left) + 10px);
+  /* Fully opaque menu backdrop. The stage is hidden while this is open. */
+  background-color: #dceff3;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(90, 166, 184, 0.12) 1.3px, transparent 1.5px),
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(255, 255, 255, 0.72) 0 52%,
+      rgba(255, 255, 255, 0) 54%
+    ),
+    radial-gradient(
+      ellipse 70% 46% at 8% 110%,
+      #bfdee6 0 68%,
+      rgba(191, 222, 230, 0) 69%
+    ),
+    radial-gradient(
+      ellipse 68% 43% at 97% 112%,
+      #dcebe9 0 68%,
+      rgba(220, 235, 233, 0) 69%
+    ),
+    linear-gradient(180deg, #e8f4f6 0%, #d6eaf0 36%, #c4e1e9 68%, #b2d7e0 100%);
+  background-size:
+    24px 24px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  overflow: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
+  font-family: var(--ui-serif);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-screen[hidden] {
+  display: none;
+}
+
+/* Dashed geometric stand-ins for future menu art, kept behind the layout. */
+.menu-screen::before,
+.menu-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border: 3px dashed rgba(42, 90, 102, 0.2);
+  pointer-events: none;
+}
+
+.menu-screen::before {
+  left: -5%;
+  top: 8%;
+  width: 24vw;
+  height: 24vw;
+  min-width: 130px;
+  min-height: 130px;
+  max-width: 280px;
+  max-height: 280px;
+  border-radius: 50%;
+}
+
+.menu-screen::after {
+  right: -6%;
+  bottom: 4%;
+  width: 20vw;
+  height: 20vw;
+  min-width: 110px;
+  min-height: 110px;
+  max-width: 240px;
+  max-height: 240px;
+  border-radius: 30%;
+}
+
+/* ---- compact brand header (white nine-sliced card) --------------------- */
+.menu-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  flex: none;
+  padding: clamp(3px, 0.8vh, 8px) clamp(10px, 1.5vw, 20px);
+  background: var(--paper);
+  background-clip: padding-box;
+  box-shadow: 0 6px 16px rgba(38, 84, 96, 0.16);
+  pointer-events: none;
+}
+
+.menu-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 2px 9px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--ink);
+  font: 700 clamp(7.5px, 1.3vh, 10px) / 1.25 var(--ui-serif);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.menu-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--turquoise);
+  border: 1px solid var(--ink);
+}
+
+.menu-title {
+  margin: 0;
+  color: var(--ink);
+  font: 900 clamp(18px, min(4.6vh, 3vw), 34px) / 1 var(--ui-serif);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ---- three-column composition ------------------------------------------ */
+.menu-layout {
+  width: min(95vw, 1120px);
+  height: min(
+    calc(
+      100dvh - var(--safe-top) - var(--safe-bottom) - clamp(44px, 8vh, 76px)
+    ),
+    560px
+  );
+  display: grid;
+  grid-template-columns:
+    minmax(92px, 0.78fr)
+    minmax(0, 1.9fr)
+    minmax(118px, 1.05fr);
+  gap: clamp(7px, 1.5vw, 20px);
+  align-items: stretch;
+  min-height: 0;
+  pointer-events: none;
+}
+
+/* ---- shared panels ------------------------------------------------------ */
+.menu-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: clamp(3px, 0.8vh, 8px);
+  background: var(--paper);
+  background-clip: padding-box;
+  box-shadow: 0 10px 22px rgba(38, 84, 96, 0.16);
+  box-sizing: border-box;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-bottom: clamp(3px, 0.7vh, 8px);
+  border-bottom: 1.5px dashed rgba(42, 90, 102, 0.26);
+}
+
+.panel-title {
+  margin: 0;
+  color: var(--ink);
+  font: 900 clamp(8.5px, 1.55vh, 12px) / 1.2 var(--ui-serif);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-tag {
+  flex: none;
+  padding: 1px 5px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--ink);
+  font: 700 clamp(6.5px, 1.1vh, 8.5px) / 1.25 var(--ui-serif);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ---- left: tall builder roster ----------------------------------------- */
+.menu-roster {
+  min-width: 0;
+}
+
+.builder-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2px, 0.6vh, 5px);
+  margin: clamp(3px, 0.7vh, 7px) 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.builder-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Rows are nine-sliced from the circle asset via nineSlice.js. */
+.builder-row {
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 0.7vw, 8px);
+  min-width: 0;
+  padding: clamp(2px, 0.5vh, 5px) clamp(4px, 0.6vw, 7px);
+  background: var(--paper);
+  background-clip: padding-box;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 120ms ease,
+    background 120ms ease;
+}
+
+.builder-row::after {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  border: 1px solid rgba(16, 20, 22, 0.3);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.builder-row[aria-pressed="true"] {
+  background: var(--blue);
+}
+
+.builder-row[aria-pressed="true"]::after {
+  border-color: var(--ink);
+  background: var(--turquoise);
+}
+
+@media (hover: hover) {
+  .builder-row:hover {
+    background: var(--mint);
+  }
+  .builder-row[aria-pressed="true"]:hover {
+    background: var(--blue);
+  }
+}
+
+.builder-row:active {
+  transform: translateY(1px);
+}
+
+.builder-row:focus-visible,
+.menu-play:focus-visible,
+.menu-return:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 2px;
+}
+
+.builder-avatar {
+  position: relative;
+  flex: none;
+  width: clamp(18px, 3.2vh, 28px);
+  aspect-ratio: 1;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 28%,
+    #ffffff 0%,
+    var(--tint) 74%,
+    var(--tint) 100%
+  );
+  overflow: hidden;
+}
+
+.avatar-head {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  width: 35%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border: 1.2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--silhouette);
+  box-sizing: border-box;
+}
+
+.avatar-body {
+  position: absolute;
+  left: 50%;
+  bottom: -12%;
+  width: 68%;
+  height: 46%;
+  transform: translateX(-50%);
+  border: 1.2px solid var(--ink);
+  border-radius: 50% 50% 0 0 / 72% 72% 0 0;
+  background: var(--silhouette);
+  box-sizing: border-box;
+}
+
+.builder-name {
+  min-width: 0;
+  color: var(--ink);
+  font: 700 clamp(7px, 1.3vh, 10px) / 1.2 var(--ui-serif);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-note {
+  flex: none;
+  margin: clamp(3px, 0.6vh, 6px) 0 0;
+  color: var(--ink-soft);
+  font: 600 clamp(6.5px, 1.15vh, 9px) / 1.3 var(--ui-serif);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- centre: placeholder doll on an oval platform ---------------------- */
+.menu-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  padding-top: clamp(2px, 0.6vh, 6px);
+}
+
+.center-tag {
+  flex: none;
+  margin: 0;
+  padding: 2px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--ink);
+  font: 700 clamp(6.5px, 1.2vh, 9px) / 1.25 var(--ui-serif);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.figure-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  margin-top: clamp(2px, 0.6vh, 6px);
+}
+
+.character-svg {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(-18px, -1.8vh, -6px);
+  transform: translateX(-50%);
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Code-drawn Linky figure: pure vector, cached once and rasterised by the
+   browser at display resolution, so it needs no bitmap artwork. */
+.character-svg--linky {
+  overflow: visible;
+}
+
+/* Roster portrait for Linky reuses the same vector head at avatar size. */
+.linky-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage-oval {
+  flex: none;
+  width: min(90%, 430px);
+  height: clamp(30px, 7vh, 58px);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 24%,
+    #f4fbfa 0%,
+    var(--mint) 48%,
+    var(--blue) 100%
+  );
+  box-shadow:
+    inset 0 -7px 0 rgba(16, 20, 22, 0.06),
+    0 6px 0 rgba(16, 20, 22, 0.12),
+    0 12px 20px rgba(38, 84, 96, 0.16);
+  box-sizing: border-box;
+}
+
+/* ---- right: square info panel + Play ----------------------------------- */
+.menu-side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.menu-info {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  /* Vertically centred between the screen top and the Play button. */
+  margin: auto 0;
+}
+
+.info-rows {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2px, 0.6vh, 6px);
+  margin: clamp(3px, 0.7vh, 7px) 0 0;
+}
+
+.info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-bottom: clamp(1px, 0.4vh, 4px);
+  border-bottom: 1.5px dashed rgba(42, 90, 102, 0.24);
+}
+
+.info-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.info-row dt {
+  color: var(--ink-soft);
+  font: 700 clamp(6px, 1.05vh, 8.5px) / 1.2 var(--ui-serif);
+  letter-spacing: 0.01em;
+}
+
+.info-row dd {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: var(--ink);
+  font: 700 clamp(7.5px, 1.3vh, 11px) / 1.15 var(--ui-serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.info-swatch {
+  flex: none;
+  width: clamp(9px, 1.5vh, 12px);
+  height: clamp(9px, 1.5vh, 12px);
+  border: 1.2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--swatch, var(--figure-tint, #a8d0dc));
+}
+
+/* Solid turquoise nine-sliced button. */
+.menu-play {
+  pointer-events: auto;
+  flex: none;
+  align-self: flex-end;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: clamp(4px, 0.9vh, 8px) clamp(14px, 2.2vw, 28px);
+  background: transparent;
+  color: var(--ink);
+  font: 900 clamp(12px, 2vh, 17px) / 1.1 var(--ui-serif);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  filter: drop-shadow(0 5px 10px rgba(38, 84, 96, 0.2));
+  transition:
+    transform 120ms ease,
+    filter 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .menu-play:hover {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 7px 12px rgba(38, 84, 96, 0.24)) brightness(1.03);
+  }
+}
+
+.menu-play:active {
+  transform: translateY(2px);
+  filter: drop-shadow(0 2px 5px rgba(38, 84, 96, 0.18));
+}
+
+/* Stage-side pill that returns to the standalone menu screen. */
+.menu-return {
+  --ink: #101416;
+  --ui-serif: ui-serif, Georgia, "Noto Serif", "Times New Roman", serif;
+  position: fixed;
+  top: calc(var(--safe-top) + 8px);
+  left: calc(var(--safe-left) + 10px);
+  z-index: 20;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 4px 12px;
+  background: transparent;
+  color: var(--ink);
+  font: 900 12px/1.1 var(--ui-serif);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  filter: drop-shadow(0 3px 6px rgba(38, 84, 96, 0.2));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-return[hidden] {
+  display: none;
+}
+
+.menu-return:active {
+  transform: translateY(2px);
+}

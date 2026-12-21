@@ -2,7 +2,7 @@
 //
 // This file keeps the menu light on purpose: no WebGL context, no Pixi, no
 // stage textures, no robot rig and no game clock are created or downloaded
-// here. The menu uses only its own assets (the cobra idle atlas through CSS,
+// here. The menu uses only its own assets (the hero idle strip through CSS,
 // the Kenney panel PNGs and the painted Play plate), and its sprite animation
 // runs on the browser's compositor instead of the Pixi ticker.
 //
