@@ -1,0 +1,30 @@
+name: Sync preview files
+on:
+  push:
+    paths:
+      - '.sync/trigger.txt'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull files from the preview build
+        run: |
+          base="https://snakerbots-z2f012-preview.freebuff.site"
+          curl -fsS "$base/" -o index.html
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            mkdir -p "$(dirname "$f")"
+            curl -fsS "$base/$f" -o "$f"
+          done < .sync/files.txt
+          mkdir -p backup/v1-robot/assets/characters/cobra
+          cp assets/characters/cobra/* backup/v1-robot/assets/characters/cobra/
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update game: cat ninja rig, backup v1 robot, preview sync" || true
+          git push
