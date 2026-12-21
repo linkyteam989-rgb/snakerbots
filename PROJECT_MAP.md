@@ -10,7 +10,7 @@
   smaller, up arrow) in a thumb arc above-left of it, hit rings never overlap; A/D also moves; the
   robot turns to face travel and stays on the island.
 - Punch plays once; jump is a grounded hop with impulse, gravity and a turf
-  landing. Both keep movement and each other interact under rapid taps.
+  landing. Both keep movement and each other intact under rapid taps.
 - Feet use each frame's measured sole contour least-squares fitted onto the
   turf curve (no tilt), so the grass runs through the sole instead of burying
   or hanging it; the hop lands on the landing pose's sole height.
@@ -21,13 +21,81 @@
 - Island/props are code/textures (turf, dirt, trees, boulders, bushes) with
   authored idle motion; the pink -> lilac -> violet grade covers everything.
 - Robot is centred on his feet, ~268 design px tall, in front of the island
-  and under the grade. It{ shadow is a hand-drawn cartoon puddle kept as
+  and under the grade. Its shadow is a hand-drawn cartoon puddle kept as
   artwork (cobra_shadow.svg -> cobra_shadow.png): one flat translucent plum
   puddle, no outline, no gradient, ~161 x 27 design px (drawn at scale 0.47). It is drawn
   directly above the island and below the robot, centred a few px below the
   turf surface under the robot's x so the soles rest on it. Its height and
   tilt come from a straight least-squares fit of the turf over a broad span
-  (+-150 design px), so it adapts to the island's overall slope but ignoµÉ•Ì(€Ñ¡”‰ÕµÁÌ…¹¹•Ù•ÈÉ•…ÑÌÑ¼Ñ•ÉÉ…¥¸¥ÉÉ•Õ±…É¥Ñ¥•Ì€¡…±Í¼İ¡¥±”Ñ¡”É½‰½Ğ(€¡½ÁÌ¤€´Á½Í¥Ñ¥½¸½É½Ñ…Ñ¥½¸½¹±ä°¹¼µ…Í¬¸((ŒŒQİ¼Í•¹•Ì(´5•¹ÔÍ•¹”€¡™¥ÉÍĞÍÉ••¸¤è=4€¬ML½¹±ä¸%ĞÕÍ•Ì½¹±ä¥ÑÌ½İ¸™¥±•Ì(€€¡µ…¥¹5•¹Ô¹ÍÌ°Á±…äµ‰ÕÑÑ½¸¹Á¹œ°Ñ¡”-•¹¹•äÁ…¹•°A9Ì°Ñ¡”½‰É„¥‘±”…Ñ±…Ì(€Ù¥„ML¤¸9¼]•‰0½¹Ñ•áĞ°¹¼A¥á¤°¹¼ÍÑ…”Ñ•áÑÕÉ•Ì°¹¼É½‰½ĞÉ¥œ°¹¼(€…µ”±½¬ìÑ¡”µ•¹ÔÍÁÉ¥Ñ”…¹¥µ…Ñ¥½¸ÉÕ¹Ì½¸Ñ¡”‰É½İÍ•È½µÁ½Í¥Ñ½È¸(´…µ”Í•¹”è±½…‘•½¸‘•µ…¹€¡‘å¹…µ¥Œ¥µÁ½ÉĞ½˜ÍÉŒ½…µ”¹©Ì¤İ¡•¸A±…ä¥Ì(€ÁÉ•ÍÍ•¸µ…¥¸¹©Ì‘•ÍÑÉ½åÌÑ¡”µ•¹Ô=4™¥ÉÍĞ°Ñ¡•¸Ñ¡”…µ”µ½‘Õ±”°¥ÑÌ(€½¹ÑÉ½°ML°Ñ¡”]•‰0É•¹‘•É•È°Ñ¡”ÍÑ…”°Ñ¡”½¹ÑÉ½±Ì°Ñ¡”ALµ•Ñ•È…¹(€Ñ¡”ÍÑÉ•…µ•Ñ•áÑÕÉ•Ì€¡‰…­‘É½À°ÁÉ½ÁÌ°…Ñ±…Í•Ì¤…É”É•…Ñ•¸Q¡”‰½½Ğ…É(€½Ù•ÉÌÑ¡”Íİ¥Ñ Õ¹Ñ¥°Ñ¡”™¥ÉÍĞÍÑ…”™É…µ”¥ÌÁ…¥¹Ñ•¸((ŒŒA•É™½Éµ…¹”(´=¹”Ñ¥­•È…±±‰…¬‘É¥Ù•ÌÍ­ä°ÁÉ½ÁÌ…¹É½‰½Ğ€¡…µ”Í•¹”½¹±ä¤ì‘•±Ñ„Í¡…É•ì¹¼Á•Èµ™É…µ”(€…±±½…Ñ¥½¹Ì¸5½Ñ¥½¸¥ÌÑÉ…¹Í™½É´µ½¹±ä€¡Í¡…‘½Ü€ôÍÑÉ…¥¡ĞÑÕÉ˜™¥Ğ±¥¹”°(€Á½Í¥Ñ¥½¸½É½Ñ…Ñ¥½¸İÉ¥Ñ”¤ì¥Í±…¹‰…­•½¹”ì¹¼ÍÑ•¹¥°‰Õ™™•È°µ…Í­Ì½È™¥±Ñ•ÉÌìÍ¡…‘½Ü°(€¥Í±…¹…¹…Ñ±…ÌÑ•áÑÕÉ•Ì…¡•€¡±½…‘•½¹”°É•ÕÍ•½¸É•ÑÉä¤ì=4U$‰Õ¥±Ğ(€½¹”°ÍÑ¥¬­¹½ˆ½µÁ½Í¥Ñ•Ù¥„ÑÉ…¹Í±…Ñ”Í€¬İ¥±°µ¡…¹”¸((ŒŒ¥±•Ì(´¥¹‘•à¹¡Ñµ°ƒŠPÍ¡•±°°M,°‰½½Ğ™…±±‰…¬°…ÍÍ•Ğ¹½Ñ¥”°Í¡…É•½¹ÑÉ½°µ•ÑÉ¥Ì(€€ éÉ½½ĞèÙµ¥¸Í¥é•Ì°¡¥ĞÉ¥¹Ì°©ÕµÀ…ÉŒ½™™Í•Ğ¤…¹ALµ•Ñ•ÈML€¡Ñ½Àµ±•™Ğ¤¸(€%Ğ½¹±ä±¥¹­Ìµ…¥¹5•¹Ô¹ÍÌì½¹ÑÉ½°ÍÑå±•Ì…É”¥¹©•Ñ•‰äÑ¡”…µ”Í•¹”¸(´ÍÉŒ½µ…¥¸¹©ÌƒŠPµ•¹ÔÍ•¹”½¹±äèµ½Õ¹ÑÌÑ¡”µ…¥¸µ•¹Ô°¡¥‘•ÌÑ¡”‰½½Ğ±…å•È°(€Í¥¹…±ÌÉ•…‘ä°…¹½¸A±…ä‘•ÍÑÉ½åÌÑ¡”µ•¹Ô…¹‘å¹…µ¥…±±ä¥µÁ½ÉÑÌÑ¡”(€…µ”Í•¹”¸ÍÉŒ½¡½ÍÑ%¹Í•ÑÌ¹©ÌƒŠPÍ…™”µ…É•„½…ÁÍÕ±”MLÙ…É¥…‰±•Ì°Í¡…É•‰ä(€‰½Ñ Í•¹•Ì¸(´ÍÉŒ½…µ”¹©ÌƒŠP…µ”Í•¹”è½¹ÑÉ½°ML°]•‰0É•¹‘•É•È°MÑ…•M•¹”°½¹ÑÉ½±Ì°(€ALµ•Ñ•È°É•Í¥é”°™¥ÉÍĞÁ…¥¹Ğ…¹…ÍÍ•ĞÍÑÉ•…µ¥¹œìÉ•ÑÉä¡…¹‘±”¸(´ÍÉŒ½Õ¤½µ…¥¹5•¹Ô¹©Ì¼¹ÍÌƒŠPµ…¥¸µ•¹ÔèÑ…±°•µÁÑäÁ…¹•°±•™Ğ°½‰É„I½‰½Ğ¥¸Ñ¡”(€•¹ÑÉ”½Ù•È„±½İ¥¹œå…¸¡½±½É…´‰…Í”€¡±¥¡ĞÁ½½°°‰É¥¡Ğ½É”°™…¥¹Ğ(€±¥¡Ğ½¹”¤°ÍÅÕ…É”•µÁÑäÁ…¹•°É¥¡Ğ°‰¥œ•¹ÑÉ•A±…ä‰ÕÑÑ½¸(€€¡…ÍÍ•ÑÌ½Õ¤½Á±…äµ‰ÕÑÑ½¸¹Á¹œèÁ…¥¹Ñ•‰±Õ”Á±…Ñ”İ¥Ñ ‰¥œA1d±•ÑÑ•É¥¹œ¥¸(€Ñ¡”1Õ­¥•ÍĞÕä™½¹Ğ¤¸9¼Á…ÉÑ¥±•ÌèÑ¡”‰…Í”¥Ì™±…ĞML•½µ•ÑÉä€¡É¥ÍÀ(€•±±¥ÁÍ”½ÕÑ±¥¹”°¥¹¹•ÈÉ¥¹œ°Í…¹±¥¹•Ì°Íµ…±°½É”…¹„ÍÑÉ…¥¡Ğµ•‘•(€±¥¡Ğ½¹”İ¥Ñ Í…¹±¥¹•Ì¤¸A…¹•±Ì…É”-•¹¹•ä(€U$A…¬A9Ì¹¥¹”µÍ±¥•İ¥Ñ ML‰½É‘•Èµ¥µ…”ìÑ¡”•µÁÑäÁ…¹•±Ì¡…Ù”¹¼(€½¹Ñ•¹Ğ¸Q¡”½‰É„Á±…åÌ¥‘±”™É…µ•Ì€À´Ğ™É½´½‰É…}…Ñ±…Ì¹Á¹œ…Ì„ML(€ÍÁÉ¥Ñ”¸(´ÍÉŒ½½¹™¥œ¹©ÌƒŠP‘•Í¥¸ÍÁ…”°Á…±•ÑÑ”°¥Í±…¹Í¥±¡½Õ•ÑÑ”°ÁÉ½À±…å½ÕĞ¸(´ÍÉŒ½Í•¹”½MÑ…•M•¹”¹©ÌƒŠPÍå¹Œµ…ÀÑ¡•¸Ñ•áÑÕÉ•ÌìÑ¥­•È°É½‰½Ğ°Í¡…‘½Ü(€±…å•È°¥¹ÁÕĞ°™¥ĞìÍÉŒ½Í•¹”¼¨ƒŠPÍ­ä°É…‘”°¥Í±…¹°Í•¹•Éä°±½…‘¥¹œ¸(´ÍÉŒ½É½‰½Ğ½½‰É„¹©ÌƒŠP…Ñ±…ÌÍ±¥¥¹œì¥‘±”½ÉÕ¸°½¹”µÍ¡½ĞÁÕ¹ °É½Õ¹‘•¡½Àì(€™½½ĞÍ¡…‘½ÜÁ±…•µ•¹Ğ…¹Ñ¥±Ğ€¡ÍÑÉ…¥¡Ğ™¥Ğ½˜Ñ¡”ÑÕÉ˜¤¸(´ÍÉŒ½Õ¤½µ½Ù•½¹ÑÉ½±Ì¹©Ì¼¹ÍÌ°ÁÉ•ÍÍ½¹ÑÉ½°¹©Ì°…ÑÑ…­	ÕÑÑ½¸¹©Ì¼¹ÍÌ°(€©ÕµÁ	ÕÑÑ½¸¹©Ì¼¹ÍÌƒŠPÉ•ÍÁ½¹Í¥Ù”½¹ÑÉ½±Ìİ¥Ñ Í¡…É•ÁÉ•ÍÌ¡…¹‘±¥¹œì…±°(€Í¥é•™É½´Ùµ¥¸±…µÁÌ…¹…¹¡½É•Ñ¼Ñ¡”Í…™”µ…É•„¥¹Í•ÑÌ¸(´…ÍÍ•ÑÌ½¡…É…Ñ•ÉÌ½½‰É„¼ƒŠP¥‘±”½ÉÕ¸€¬ÁÕ¹ …Ñ±…Í•Ìì¡½ÀÉ•ÕÍ•ÌÉÕ¸Á½Í•Ìì(€½‰É…}Í¡…‘½Ü¹ÍÙœ€¡¡…¹µ‘É…İ¸Í¡…‘½Ü…ÉĞ¤•áÁ½ÉÑ•Ñ¼½‰É…}Í¡…‘½Ü¹Á¹œ‰ä(€Ñ½½±Ì½É•¹‘•É}½‰É…}Í¡…‘½Ü¹Áä¸(´…ÍÍ•ÑÌ½Õ¤½­•¹¹•å}Õ¥}Á…¬¼ƒŠP-•¹¹•äU$A…¬€È¸À€¡À¤è½¹”İ¡¥Ñ”‘•ÁÑ ‰ÕÑÑ½¸(€™½ÈÍÑ¥¬°…ÑÑ…¬…¹©ÕµÀ°Á±ÕÌÑ¡”ÕÀ…ÉÉ½Ü™½È©ÕµÀ¸(´…ÍÍ•ÑÌ½Õ¤½¥½¹Ì½ÁÕ¹ ¹ÍÙœƒŠP¡…¹µ‘É…İ¸…ÉÑ½½¸™¥ÍĞ±åÁ ™½ÈÑ¡”…ÑÑ…¬(€‰ÕÑÑ½¸è™½ÕÈ‘¥¥ÑÌ½¹±ä€¡Ñ¡É•”ÕÉ±•™¥¹•ÉÌİ¥Ñ É½½Ù•Ì…¹Ñ¡”Ñ¡Õµˆ(€™½±‘•…É½ÍÌÑ¡”™É½¹Ğ¤°É½Õ¹‘•Ñ¥±Ñ•Í¡…Á•Ì°Í…µ”É¥´½¡¥¡±¥¡Ğ½™¥±°(€±…å•ÉÌ…ÌÑ¡”©ÕµÀ…ÉÉ½Ü€¡Ñ¡”U$Á…¬¡…Ì¹¼ÁÕ¹ Íåµ‰½°¤¸(´…ÍÍ•ÑÌ½Í•¹”½ÑÉ•”¹Á¹œƒŠPÁ…¥¹Ñ•ÑÉ•”İ¥Ñ Ñ¡É•”‰É…¹¡•Ì¸ÑÉ•”µµ¥¹Á¹œ¥Ì(€Ñ¡”Ù…É¥…¹Ğ™½ÈÑ¡”•¹ÑÉ”ÑÉ•”èÑ½½±Ì½•É…Í•}ÑÉ••}µ¥‘‘±•}‰É…¹ ¹Áä•É…Í•Ì(€Ñ¡”µ¥‘‘±”‰É…¹ °¥ÑÌ©Õ¹Ñ¥½¸…¹¥ÑÌİ¡½±”‰…Í”€¡‘½İ¸Ñ¼Ñ¡”ÑÉÕ¹¬Ñ½À¤(€İ¥Ñ „‘¥™™ÕÍ¥½¸™¥±°½˜Ñ¡”ÍÕÉÉ½Õ¹‘¥¹œ…¹½ÁäÉ••¸°Ñ¡•¸‘É…İÌÑ¡”¹•Ü(€‘••ÀÑÉÕ¹¬µÑ½À½ÕÑ±¥¹”‰•Ñİ••¸Ñ¡”Ñİ¼Í¥‘”‰É…¹¡•Ì¸(´Ñ½½±Ì½µ…­•}Á±…å}‰ÕÑÑ½¸¹ÁäƒŠP‘É…İÌ…ÍÍ•ÑÌ½Õ¤½Á±…äµ‰ÕÑÑ½¸¹Á¹œ¸((ŒŒUÍ•ÈÉÕ±•Ì(´1…¹‘Í…Á”…É¥…ÑÕÉ”ÍÑå±”ì™±…Ğ°‘•™¥¹•…ÉÑ½½¸Í¡…‘½ÜìÁ…¥¹Ñ•‰…­É½Õ¹(€™¥±±Ì•Ù•ÉäÙ¥•İÁ½ÉĞìµ…¥¸µ•¹Ô¥ÌÑ¡”™¥ÉÍĞÍÉ••¸ìÍÕ‰Ñ±”½±½ÕÈÉ…‘” no
+  (+-150 design px), so it adapts to the island's overall slope but ignores
+  the bumps and never reacts to terrain irregularities (also while the robot
+  hops) - position/rotation only, no mask.
+
+## Two scenes
+- Menu scene (first screen): DOM + CSS only. It uses only its own files
+  (mainMenu.css, play-button.png, the Kenney panel PNGs, the cobra idle atlas
+  via CSS). No WebGL context, no Pixi, no stage textures, no robot rig, no
+  game clock; the menu sprite animation runs on the browser compositor.
+- Game scene: loaded on demand (dynamic import of src/game.js) when Play is
+  pressed. main.js destroys the menu DOM first, then the game module, its
+  control CSS, the WebGL renderer, the stage, the controls, the FPS meter and
+  the streamed textures (backdrop, props, atlases) are created. The boot card
+  covers the switch until the first stage frame is painted.
+
+## Performance
+- One ticker callback drives sky, props and robot (game scene only); delta shared; no per-frame
+  allocations. Motion is transform-only (shadow = straight turf fit line,
+  position/rotation write); island baked once; no stencil buffer, masks or filters; shadow,
+  island and atlas textures cached (loaded once, reused on retry); DOM UI built
+  once, stick knob composited via translate3d + will-change.
+
+## Files
+- index.html â€” shell, SDK, boot fallback, asset notice, shared control metrics
+  (:root: vmin sizes, hit rings, jump arc offset) and FPS meter CSS (top-left).
+  It only links mainMenu.css; control styles are injected by the game scene.
+- src/main.js â€” menu scene only: mounts the main menu, hides the boot layer,
+  signals ready, and on Play destroys the menu and dynamically imports the
+  game scene. src/hostInsets.js â€” safe-area/capsule CSS variables, shared by
+  both scenes.
+- src/game.js â€” game scene: control CSS, WebGL renderer, StageScene, controls,
+  FPS meter, resize, first paint and asset streaming; retry handle.
+- src/ui/mainMenu.js/.css â€” main menu: tall empty panel left, Cobra Robot in the
+  centre over a glowing cyan hologram base (light pool, bright core, faint
+  light cone), square empty panel right, big centred Play button
+  (assets/ui/play-button.png: painted blue plate with big PLAY lettering in
+  the Luckiest Guy font). No particles: the base is flat CSS geometry (crisp
+  ellipse outline, inner ring, scanlines, small core and a straight-edged
+  light cone with scanlines). Panels are Kenney
+  UI Pack PNGs nine-sliced with CSS border-image; the empty panels have no
+  content. The cobra plays idle frames 0-4 from cobra_atlas.png as a CSS
+  sprite.
+- src/config.js â€” design space, palette, island silhouette, prop layout.
+- src/scene/StageScene.js â€” sync map then textures; ticker, robot, shadow
+  layer, input, fit; src/scene/* â€” sky, grade, island, scenery, loading.
+- src/robot/cobra.js â€” atlas slicing; idle/run, one-shot punch, grounded hop;
+  foot shadow placement and tilt (straight fit of the turf).
+- src/ui/moveControls.js/.css, pressControl.js, attackButton.js/.css,
+  jumpButton.js/.css â€” responsive controls with shared press handling; all
+  sized from vmin clamps and anchored to the safe-area insets.
+- assets/characters/cobra/ â€” idle/run + punch atlases; hop reuses run poses;
+  cobra_shadow.svg (hand-drawn shadow art) exported to cobra_shadow.png by
+  tools/render_cobra_shadow.py.
+- assets/ui/kenney_ui_pack/ â€” Kenney UI Pack 2.0 (CC0): one white depth button
+  for stick, attack and jump, plus the up arrow for jump.
+- assets/ui/icons/punch.svg â€” hand-drawn cartoon fist glyph for the attack
+  button: four digits only (three curled fingers with grooves and the thumb
+  folded across the front), rounded tilted shapes, same rim/highlight/fill
+  layers as the jump arrow (the UI pack has no punch symbol).
+- assets/scene/tree.png â€” painted tree with three branches. tree-mid.png is
+  the variant for the centre tree: tools/erase_tree_middle_branch.py erases
+  the middle branch, its junction and its whole base (down to the trunk top)
+  with a diffusion fill of the surrounding canopy green, then draws the new
+  deep trunk-top outline between the two side branches.
+- tools/make_play_button.py â€” draws assets/ui/play-button.png.
+
+## User rules
+- Landscape caricature style; flat, defined cartoon shadow; painted background
+  fills every viewport; main menu is the first screen; subtle colour grade, no
   drawn sun.
 - Stable 60 FPS on mobile; non-blocking textures, never a blank screen;
   controls clear, comfortable and inside the safe area; preserve the art.
