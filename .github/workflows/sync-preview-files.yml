@@ -22,7 +22,7 @@ jobs:
           base="https://snakerbots-z2f012-preview.freebuff.site"
           q="?v=${GITHUB_RUN_ID}"
           for f in \
-            src/config.js src/game.js src/hostInsets.js src/main.js \
+            index.html src/config.js src/game.js src/hostInsets.js src/main.js \
             src/robot/cobra.js src/scene/StageScene.js src/scene/scenery.js \
             src/ui/attackButton.css src/ui/attackButton.js \
             src/ui/jumpButton.css src/ui/jumpButton.js \
@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A src assets
+          git add -A index.html src assets
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
