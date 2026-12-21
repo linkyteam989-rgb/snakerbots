@@ -19,6 +19,7 @@ jobs:
             mkdir -p "$(dirname "$f")"
             curl -fsS "$base/$f" -o "$f"
           done < .sync/files.txt
+          cp index.html backup/v1-robot/index.html
           mkdir -p backup/v1-robot/assets/characters/cobra
           cp assets/characters/cobra/* backup/v1-robot/assets/characters/cobra/
       - name: Commit and push
